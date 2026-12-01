@@ -1,0 +1,20 @@
+{
+  "name": "anyaudio",
+  "interface": {
+    "displayName": "AnyAudio"
+  },
+  "plugins": [
+    {
+      "name": "anyaudio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/anyaudio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
