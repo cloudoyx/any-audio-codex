@@ -9341,7 +9341,9 @@ async function markNotified(key) {
 
 // codex/capabilities.mjs
 var HOST_CAPABILITIES = {
-  ttsProviders: ["edge", "mimo"]
+  ttsProviders: ["edge", "mimo"],
+  // 设置页是这个服务下的 /settings，剪辑台顶栏可以给一个直达入口。
+  settingsEntry: "page"
 };
 
 // codex/mcp/readiness.mjs
