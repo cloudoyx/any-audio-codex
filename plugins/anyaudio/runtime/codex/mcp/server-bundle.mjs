@@ -7687,6 +7687,15 @@ function normalizeHzText(value, fallback) {
   return `${Number(raw) >= 0 ? "+" : ""}${raw}Hz`;
 }
 var cache = { path: null, mtimeMs: 0, size: 0, value: null };
+var configListeners = /* @__PURE__ */ new Set();
+function notifyConfigChange(config) {
+  for (const listener of [...configListeners]) {
+    try {
+      listener(config);
+    } catch {
+    }
+  }
+}
 async function readConfig() {
   const path7 = configPath();
   let info = null;
@@ -7751,6 +7760,7 @@ async function updateConfig(patch) {
   const path7 = configPath();
   await writeConfigFile(path7, normalized.config);
   cache = { path: path7, mtimeMs: 0, size: 0, value: null };
+  notifyConfigChange(normalized.config);
   return { path: path7, config: normalized.config, issues: normalized.issues };
 }
 
@@ -30122,7 +30132,8 @@ var singToolDefinition = finalizeTool({
         type: "array",
         description: "Song notes in four-field form: [startSec, durSec, midi|null, lyric]. startSec and durSec are numbers, midi is an integer or null for a rest, lyric is a string (empty = melisma continuing the previous character). Absolutely positioned in seconds; the tool zeroes each phrase before sending it to the engine.",
         items: {
-          oneOf: [{ type: "number" }, { type: "string" }, { type: "null" }]
+          type: "array",
+          items: { oneOf: [{ type: "number" }, { type: "string" }, { type: "null" }] }
         }
       },
       projectId: { type: "string", description: 'The clip bay project this singing belongs to. Required: run anyaudio_project mode:"create" first when the task has no project yet.' },
